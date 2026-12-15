@@ -30,7 +30,7 @@ nmap -sC -sV -oA initial 10.129.28.158
 
 ### Terminal Output
 
-![Initial Nmap Scan](Screenshots/01-nmap-initial.webp)
+![Initial Nmap Scan](Screenshots/01-nmap-initial.png)
 
 ### Results
 
