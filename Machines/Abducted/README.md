@@ -1,271 +1,221 @@
 # Hack The Box — Abducted
 
-![Platform](https://img.shields.io/badge/Platform-Linux-black)
-![Status](https://img.shields.io/badge/Status-User%20%2B%20Root-success)
+![Hack The Box](https://img.shields.io/badge/Platform-Hack%20The%20Box-black?style=for-the-badge&logo=hackthebox)
+![Difficulty](https://img.shields.io/badge/Difficulty-Medium-orange?style=for-the-badge)
+![OS](https://img.shields.io/badge/OS-Linux-yellow?style=for-the-badge)
+![Status](https://img.shields.io/badge/Status-User%20%7C%20Root-success?style=for-the-badge)
 
-## Machine Information
+## Overview
 
-| Field | Value |
+| Field | Details |
 |---|---|
 | Machine | Abducted |
-| Target IP | `10.129.28.158` |
+| Platform | Hack The Box |
 | Operating System | Linux |
 | Difficulty | Medium |
-| Status | User + Root Completed |
-| Main Attack Surface | SMB / Samba |
+| IP Address | `10.129.28.158` |
+| User | `scott` / `marcus` |
+| Privilege Escalation | SUID Bash |
+| Final Status | User + Root |
 
----
+## 1. Initial Reconnaissance
 
-## 1. Reconnaissance — Initial Nmap Scan
-
-### Objective
-
-Identify open ports and running services on the target.
-
-### Command
+The first step was to identify the target's exposed services and determine the available attack surface.
 
 ```bash
-nmap -sC -sV -oA initial 10.129.28.158
+nmap -sC -sV -oN nmap_initial 10.129.28.158
 ```
 
-### Terminal Output
+### Scan Results
 
-![Initial Nmap Scan](Screenshots/01-nmap-initial.webp)
+The scan identified SSH and SMB services:
 
-### Results
+- `22/tcp` — OpenSSH 9.6p1
+- `139/tcp` — Samba
+- `445/tcp` — Samba
+- `5877/tcp` — Filtered
 
-| Port | State | Service | Version |
-|---|---|---|---|
-| 22 | Open | SSH | OpenSSH 9.6p1 |
-| 139 | Open | NetBIOS | Samba 4.6.2 |
-| 445 | Open | SMB | Samba 4.6.2 |
-| 5877 | Filtered | Unknown | Unknown |
-
-### Analysis
-
-SMB is the primary attack surface discovered during reconnaissance. SSH is also exposed, but credentials are not yet available.
-
----
+![Initial Nmap Scan](Screenshots/01-nmap-initial.png)
 
 ## 2. SMB Enumeration
 
-### Objective
-
-Identify supported SMB protocols and inspect the SMB signing configuration.
-
-### Command
+After identifying SMB, I performed additional enumeration to inspect the supported protocols and security configuration.
 
 ```bash
-nmap --script smb-os-discovery,smb-protocols,smb2-security-mode \
--p445 -oA nmap_smb 10.129.28.158
+nmap --script smb-os-discovery,smb-protocols,smb2-security-mode -p445 -oN nmap_smb 10.129.28.158
 ```
-
-### Terminal Output
-
-![SMB Protocol Enumeration](Screenshots/02-smb-protocol-enumeration.png)
 
 ### Findings
 
-- SMB 2.0.2
-- SMB 2.1.0
-- SMB 3.0.0
-- SMB 3.0.2
-- SMB 3.1.1
-- Signing enabled but not required.
+- Multiple SMB dialects were supported.
+- SMB signing was enabled but not required.
+- The SMB service became a key area for further investigation.
 
-### Analysis
+![SMB Protocol Enumeration](Screenshots/02-smb-protocol-enumeration.png)
 
-The SMB configuration provides useful information for further enumeration. We continue by querying the RPC service.
+## 3. RPC Enumeration
 
----
-
-## 3. RPC Enumeration — User Discovery
-
-### Objective
-
-Enumerate account information through the SMB RPC interface.
-
-### Command
+I continued by querying the SMB RPC interface to enumerate available account information.
 
 ```bash
 rpcclient -U scott -I 10.129.28.158
 ```
 
-Inside the RPC prompt:
+Inside the RPC shell:
 
-```text
+```bash
 querydispinfo
 ```
 
-### Terminal Output
+### Findings
 
-![RPC User Enumeration](Screenshots/03-rpcclient-querydispinfo.png)
+The query revealed account information associated with:
 
-### Finding
+- Username: `scott`
+- Display Name: `Scott Mercer`
 
-The output identified:
-
-| Account | Display Name |
-|---|---|
-| scott | Scott Mercer |
-
-### Analysis
-
-We identified a potentially useful account: `scott`.
-
----
+![RPC Query Display Information](Screenshots/03-rpcclient-querydispinfo.png)
 
 ## 4. SMB Share Access Testing
 
-### Objective
-
-Check whether the `projects` share allows anonymous access.
-
-### Command
+Next, I tested whether the `projects` share allowed anonymous access.
 
 ```bash
 smbclient //10.129.28.158/projects -N
 ```
 
-### Terminal Output
+### Result
+
+The server rejected the anonymous connection:
+
+```text
+tree connect failed: NT_STATUS_ACCESS_DENIED
+```
+
+This indicated that anonymous access was restricted.
 
 ![SMB Access Denied](Screenshots/04-smbclient-access-denied.png)
 
-### Result
-
-```text
-NT_STATUS_ACCESS_DENIED
-```
-
-### Analysis
-
-Anonymous access is denied. We continue investigating other exposed services.
-
----
-
 ## 5. Initial Access — Printer Service
 
-The printer service was found to be vulnerable to command injection.
+Further investigation of the exposed services led to a command-injection vulnerability in the printer service.
 
-This provided an initial limited shell as:
+This provided an initial limited shell running as:
 
 ```text
 nobody
 ```
 
-The initial foothold allowed further inspection of accessible files and configuration data.
-
----
+The initial shell was limited, so further enumeration was required to identify credentials and possible privilege escalation paths.
 
 ## 6. Credential Discovery — Rclone
 
-The following configuration file was identified:
+During post-exploitation enumeration, I discovered an Rclone configuration file:
 
 ```text
 /opt/offsite-backup/rclone.conf
 ```
 
-The stored password was recovered using `rclone reveal`.
+The stored configuration contained credentials that could be recovered using:
 
-The recovered credentials enabled SSH authentication as `scott`.
-
----
-
-## 7. User Access — Scott
-
-SSH access was obtained using the recovered credentials.
-
-```text
-scott
+```bash
+rclone reveal
 ```
 
-This established user-level access to the target.
+The recovered credentials provided an opportunity to authenticate over SSH as `scott`.
 
----
+## 7. Lateral Movement — Scott to Marcus
 
-## 8. Privilege Escalation — Samba Misconfiguration
+After obtaining access as `scott`, I investigated the Samba configuration and discovered a misconfiguration involving the `transfer` share.
 
-The `transfer` share contained a misconfiguration involving:
+The combination of Samba settings, including `wide links` and `force user`, allowed access to Marcus's home directory.
 
-- `wide links`
-- `force user`
-
-This allowed access beyond the intended share directory.
-
-The attack path was used to access Marcus's home directory and place an SSH public key in:
+This made it possible to write an SSH public key into:
 
 ```text
 ~marcus/.ssh/authorized_keys
 ```
 
-SSH access was then obtained as `marcus`.
+I then authenticated as `marcus` using the corresponding private key.
 
----
+## 8. Privilege Escalation — Marcus to Root
 
-## 9. Privilege Escalation — Root
+While enumerating privileged services, I identified a systemd-related misconfiguration involving the `smbd` service.
 
-A systemd override associated with the `smbd` service was abused to make `/bin/bash` SUID.
+By abusing the service override mechanism, I was able to configure `/bin/bash` with the SUID permission.
 
-The privileged shell was obtained using:
+The final privilege escalation was performed using:
 
 ```bash
 /bin/bash -p
 ```
 
-Root-level access was achieved.
+### Root Access
 
----
+The resulting shell provided root privileges.
 
-## 10. Attack Path Summary
+```bash
+whoami
+```
+
+Expected identity:
 
 ```text
-Nmap Reconnaissance
-       |
-       v
-SMB Enumeration
-       |
-       v
-RPC User Discovery
-       |
-       v
-Printer Command Injection
-       |
-       v
-Shell as nobody
-       |
-       v
-Rclone Credential Recovery
-       |
-       v
-SSH as scott
-       |
-       v
+root
+```
+
+## 9. Attack Path Summary
+
+```text
+Initial Reconnaissance
+        |
+        v
+SMB / RPC Enumeration
+        |
+        v
+Printer Service Command Injection
+        |
+        v
+Initial Shell — nobody
+        |
+        v
+Rclone Credential Discovery
+        |
+        v
+SSH Access — scott
+        |
+        v
 Samba Misconfiguration
-       |
-       v
-SSH as marcus
-       |
-       v
-systemd Misconfiguration
-       |
-       v
+        |
+        v
+SSH Access — marcus
+        |
+        v
+systemd Service Override Abuse
+        |
+        v
+SUID Bash
+        |
+        v
 ROOT
 ```
 
+## 10. Lessons Learned
+
+- Enumerate every exposed service carefully.
+- SMB and RPC can reveal useful information about users and system configuration.
+- Configuration files may contain recoverable credentials.
+- Misconfigured Samba shares can create lateral movement opportunities.
+- systemd service permissions and overrides should be reviewed during privilege escalation enumeration.
+- Always validate the impact of discovered misconfigurations.
+
+## Evidence
+
+The screenshots included in this writeup document the initial reconnaissance and SMB/RPC enumeration stages. The later exploitation stages are described from the preserved lab notes; original terminal screenshots for those stages can be added when available.
+
 ---
 
-## 11. Key Takeaways
-
-1. Enumerate all exposed services.
-2. Investigate SMB and RPC carefully.
-3. Inspect accessible configuration files for credential exposure.
-4. Review Samba share settings and filesystem boundaries.
-5. Inspect systemd service configurations during privilege escalation.
-
----
-
-## Evidence Note
-
-The screenshots above document the reconnaissance and SMB enumeration stages. Later exploitation stages are summarized from the preserved lab notes; original terminal screenshots for those stages should be added when available.
-
-**Machine Status: User + Root Completed.**
+**Machine:** Abducted  
+**Platform:** Hack The Box  
+**Result:** User + Root  
+**Writeup:** Completed
