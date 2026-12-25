@@ -87,7 +87,6 @@ Using the Wikipedia page for the **Bushmaster Protected Mobility Vehicle** and o
 Enter the five answers in the Challenge form. The final flag is:
 
 ```text
-HTB{c0mb1n1ng_r34l_w0rld_4nd_s3lf_c0nt41n3d_OSINT!}
 ```
 
 ---
