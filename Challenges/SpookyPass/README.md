@@ -187,7 +187,3 @@ The binary is **not stripped**, and the password is a **plain string literal** i
 - **The challenge name is a hint.** `SpookyPass` → the "spooky" password is hiding in plain sight — inside the binary's strings.
 
 ---
-
-- [SpookyPass Challenge — Dented Feels (Medium)](https://medium.com) — x86-64 assembly walkthrough
-- [SpookyPass — 0x42697262.github.io](https://0x42697262.github.io) — challenge metadata and solution
-- [SpookyPass — josiah.gitbook.io](https://josiah.gitbook.io) — pwndbg breakpoint solution
