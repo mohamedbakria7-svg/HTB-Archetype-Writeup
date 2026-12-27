@@ -1,331 +1,199 @@
+[README.2.md](https://github.com/user-attachments/files/36898018/README.2.md)
+<!--
+  Hack The Box | Cybersecurity Portfolio
+  Owner: mohamedbakria7-svg
+  No external image URLs, image embeds, or badge services are used in this README.
+-->
+
 <div align="center">
 
-```
-╔══════════════════════════════════════════════════════════════════╗
-║                                                                  ║
-║        ██╗  ██╗████████╗██████╗                                  ║
-║        ██║  ██║╚══██╔══╝██╔══██╗                                 ║
-║        ███████║   ██║   ██████╔╝                                 ║
-║        ██╔══██║   ██║   ██╔══██╗                                 ║
-║        ██║  ██║   ██║   ██████╔╝                                 ║
-║        ╚═╝  ╚═╝   ╚═╝   ╚═════╝                                  ║
-║                                                                  ║
-║        H A C K   T H E   B O X                                   ║
-║        C Y B E R S E C U R I T Y   P O R T F O L I O             ║
-║                                                                  ║
-╚══════════════════════════════════════════════════════════════════╝
-```
+# 🛡️ HACK THE BOX
+## CYBERSECURITY PORTFOLIO
 
-**OFFENSIVE SECURITY　◆　DEFENSIVE INVESTIGATIONS　◆　TECHNICAL RESEARCH**
+**OFFENSIVE SECURITY　◆　DEFENSIVE SECURITY　◆　TECHNICAL RESEARCH**
 
-` RECON ` ━━━ ` ANALYZE ` ━━━ ` EXPLOIT ` ━━━ ` INVESTIGATE ` ━━━ ` DOCUMENT `
+`[ RECON ]` ━━━━━━━━━ ` [ ANALYZE ]` ━━━━━━━━━ `[ INVESTIGATE ]` ━━━━━━━━━ `[ DOCUMENT ]`
 
-**Knowledge Through Practice · Security Through Understanding**
+**Explore. Analyze. Exploit. Investigate. Document.**
 
 </div>
 
 ---
 
-## 🟢 About This Repository
+## 👨‍💻 About This Repository
 
-```
-┌─────────────────────────────────────────────────────────────────┐
-│                                                                 │
-│  Welcome to my Hack The Box Cybersecurity Portfolio — a          │
-│  structured record of hands-on practice through Machines,        │
-│  Sherlocks, and Challenges.                                      │
-│                                                                 │
-│  Each write-up preserves the full methodology — commands,        │
-│  tools, evidence, findings, and lessons learned.                 │
-│                                                                 │
-│  The focus is on understanding WHY each technique works.         │
-│                                                                 │
-└─────────────────────────────────────────────────────────────────┘
-```
+Welcome to my **Hack The Box Cybersecurity Portfolio**.
 
-> [!IMPORTANT]
-> **Portfolio Approach** — Learn by doing · Verify every finding · Preserve evidence · Document clearly · Improve continuously.
+This repository is a structured record of hands-on cybersecurity practice through **Machines**, **Sherlocks**, and **Challenges**. It brings together offensive security, defensive investigations, and technical problem-solving in one place.
 
-> [!TIP]
-> Every write-up answers three questions: **What** did I do? **Why** did it work? **How** did I verify it?
+The purpose of each write-up is to preserve the methodology, commands, tools, evidence, technical findings, and lessons learned. The focus is on understanding *why* a technique works, not only recording the final answer.
 
----
+> **Portfolio approach:** Learn by doing · Verify every finding · Keep evidence · Document clearly · Improve continuously.
 
-## 🗺️ Repository Architecture
+## 🧭 Explore the Repository
 
-```
+| Section | Focus | What you will find |
+|:--|:--|:--|
+| 🔴 **[Machines](./Machines/)** | Penetration Testing · Red Team | Reconnaissance, enumeration, exploitation, privilege escalation, Active Directory, and post-exploitation. |
+| 🔵 **[Sherlocks](./Sherlocks/)** | DFIR · Blue Team | Digital evidence, event logs, network analysis, malware investigations, incident timelines, and threat hunting. |
+| 🟣 **[Challenges](./Challenges/)** | Technical Security Research | Pwn, reverse engineering, cryptography, web, forensics, OSINT, mobile, and miscellaneous challenges. |
+
+### Repository map
+
+```text
 HackTheBox-Writeups/
 │
-├── ▓▓ Machines/       ← Offensive security & penetration-testing write-ups
-├── ▓▓ Sherlocks/      ← Defensive investigations & digital forensics
-├── ▓▓ Challenges/     ← Technical challenges & research notes
-└── ▓▓ README.md       ← Portfolio overview and documentation
+├── Machines/       # Offensive security and penetration-testing write-ups
+├── Sherlocks/      # Defensive investigations and digital forensics
+├── Challenges/    # Technical challenges and research notes
+├── index.html      # CSS-animated portfolio page for GitHub Pages
+└── README.md       # Repository overview and documentation
 ```
-
-| Track | Focus | What You Will Find |
-|:--|:--|:--|
-| 🔴 **[MACHINES](./Machines/)** | Penetration Testing · Red Team | Reconnaissance, enumeration, exploitation, privilege escalation, Active Directory, post-exploitation |
-| 🔵 **[SHERLOCKS](./Sherlocks/)** | Digital Forensics · Blue Team | Digital evidence, event logs, network analysis, malware investigations, timelines, threat hunting |
-| 🟣 **[CHALLENGES](./Challenges/)** | Technical Security Research | Pwn, reverse engineering, cryptography, web, forensics, OSINT, mobile, misc |
 
 ---
 
-## 🔴 01 · MACHINES
-### Penetration Testing & Red Team
+## 🔴 01 · Machines — Penetration Testing & Red Team
 
-```
-╭──────────────────────────────────────────────────────────────────╮
-│  MISSION                                                          │
-│  ────────────────────────────────────────────────────────────    │
-│  Assess intentionally vulnerable systems, identify weaknesses,   │
-│  validate attack paths, and understand their security impact.    │
-╰──────────────────────────────────────────────────────────────────╯
-```
+**Mission:** assess intentionally vulnerable systems, identify weaknesses, validate attack paths, and understand their security impact.
 
-**Core Areas**
+**Core areas**
 
-| Area | Practical Focus |
-|:--|:--|
-| 🔎 Reconnaissance | Information gathering and attack-surface discovery |
-| 🌐 Enumeration | Network scanning, service detection, directory discovery |
-| 🧪 Vulnerability Analysis | Identifying and validating security weaknesses |
-| 💥 Initial Access | Foothold discovery and controlled exploitation |
-| 🔑 Credential Attacks | Credential discovery, password attacks, authentication testing |
-| ⬆️ Privilege Escalation | Linux and Windows escalation paths |
-| 🏢 Active Directory | Domain enumeration and directory security testing |
-| 🔄 Lateral Movement | Pivoting, tunneling, movement across authorized lab networks |
-| 🖥️ Post-Exploitation | System analysis and impact assessment |
-| 🌍 Web Security | Web application testing and vulnerability analysis |
+- 🔎 Reconnaissance and information gathering
+- 🌐 Network scanning and service enumeration
+- 🧪 Vulnerability assessment and validation
+- 💥 Initial access and exploitation
+- 🔑 Credential discovery and password attacks
+- ⬆️ Linux and Windows privilege escalation
+- 🏢 Active Directory enumeration and security testing
+- 🔄 Lateral movement, pivoting, and tunneling
+- 🖥️ Post-exploitation and system analysis
+- 🌍 Web application security
 
-**Workflow**
+**Typical workflow**
 
-```
-┌────────┐   ┌─────────────┐   ┌──────────┐   ┌───────────────┐
-│ 01     │──▶│ 02          │──▶│ 03       │──▶│ 04            │
-│ RECON  │   │ ENUMERATION │   │ ANALYSIS │   │ EXPLOITATION  │
-└────────┘   └─────────────┘   └──────────┘   └───────────────┘
-                                                     │
-                                                     ▼
-┌──────────────┐   ┌────────────────┐
-│ 06           │◀──│ 05             │
-│ DOCUMENTATION│   │ PRIVILEGE ESC. │
-└──────────────┘   └────────────────┘
-```
+`RECON` → `ENUMERATION` → `ANALYSIS` → `EXPLOITATION` → `PRIVILEGE ESCALATION` → `DOCUMENTATION`
 
-**[→ Browse Machines](./Machines/)**
+➡️ **[Browse Machines](./Machines/)**
 
 ---
 
-## 🔵 02 · SHERLOCKS
-### Digital Forensics & Blue Team
+## 🔵 02 · Sherlocks — Digital Forensics & Blue Team
 
-```
-╭──────────────────────────────────────────────────────────────────╮
-│  MISSION                                                          │
-│  ────────────────────────────────────────────────────────────    │
-│  Investigate simulated security incidents, examine digital       │
-│  artifacts, reconstruct attacker activity, and support           │
-│  evidence-based conclusions.                                     │
-╰──────────────────────────────────────────────────────────────────╯
-```
+**Mission:** investigate simulated security incidents, examine digital artifacts, reconstruct attacker activity, and support evidence-based conclusions.
 
-**Core Areas**
+**Core areas**
 
-| Area | Practical Focus |
-|:--|:--|
-| 🔬 Digital Forensics | Evidence acquisition, preservation, examination |
-| 🚨 Incident Response | Incident triage, analysis, response procedures |
-| 🦠 Malware Analysis | Static and behavioral analysis of suspicious files |
-| 📡 Network Analysis | Packet inspection and suspicious-traffic investigation |
-| 📋 Log Analysis | Windows Event Logs and system artifacts |
-| 🔍 Threat Hunting | Identifying suspicious behavior and attack traces |
-| 🕵️ IOCs | Identifying and documenting Indicators of Compromise |
-| ⏱️ Timeline Analysis | Reconstructing events and attacker activity |
-| 🧠 Threat Intelligence | Understanding adversary behavior and techniques |
-| 🎯 MITRE ATT&CK | Mapping observed activity to tactics and techniques |
+- 🔬 Digital forensics and evidence examination
+- 🚨 Incident response and investigation
+- 🦠 Malware analysis and behavioral analysis
+- 📡 Network traffic and packet analysis
+- 📋 Windows event logs and system artifacts
+- 🔍 Threat hunting and suspicious-activity detection
+- 🕵️ Indicators of Compromise (IOCs)
+- ⏱️ Event and attack timeline reconstruction
+- 🧠 Threat intelligence and attacker behavior
+- 🎯 MITRE ATT&CK mapping
 
-**Workflow**
+**Typical workflow**
 
-```
-┌──────────┐   ┌──────────┐   ┌────────┐   ┌─────────────┐
-│ 01       │──▶│ 02       │──▶│ 03     │──▶│ 04          │
-│ SCENARIO │   │ EVIDENCE │   │ TRIAGE │   │ CORRELATION │
-└──────────┘   └──────────┘   └────────┘   └─────────────┘
-                                                   │
-                                                   ▼
-┌────────────┐   ┌──────────┐
-│ 06         │◀──│ 05       │
-│ FINDINGS   │   │ TIMELINE │
-└────────────┘   └──────────┘
-```
+`SCENARIO` → `EVIDENCE COLLECTION` → `TRIAGE` → `CORRELATION` → `TIMELINE` → `FINDINGS`
 
-**[→ Browse Sherlocks](./Sherlocks/)**
+➡️ **[Browse Sherlocks](./Sherlocks/)**
 
 ---
 
-## 🟣 03 · CHALLENGES
-### Technical Security Research
+## 🟣 03 · Challenges — Technical Security Research
 
-```
-╭──────────────────────────────────────────────────────────────────╮
-│  MISSION                                                          │
-│  ────────────────────────────────────────────────────────────    │
-│  Strengthen analytical thinking and technical problem-solving    │
-│  by examining focused security problems and understanding        │
-│  their underlying mechanisms.                                    │
-╰──────────────────────────────────────────────────────────────────╯
-```
+**Mission:** strengthen analytical thinking and technical problem-solving by examining focused security problems and understanding their underlying mechanisms.
 
-**Challenge Categories**
-
-| Category | Technical Focus |
+| Category | Technical focus |
 |:--|:--|
-| 💥 **Pwn** | Binary exploitation, memory corruption, low-level program behavior |
-| 🔬 **Reverse Engineering** | Disassembly, debugging, binary analysis, program logic |
-| 🔐 **Cryptography** | Ciphers, encoding, cryptographic algorithms, implementation weaknesses |
-| 🌐 **Web** | Web technologies, application logic, common vulnerabilities |
-| 🧩 **Forensics** | File analysis, metadata, artifacts, digital evidence |
+| 💥 **Pwn** | Binary exploitation, memory corruption, and low-level program behavior |
+| 🔬 **Reverse Engineering** | Disassembly, debugging, binary analysis, and program logic |
+| 🔐 **Cryptography** | Ciphers, encoding, cryptographic algorithms, and implementation weaknesses |
+| 🌐 **Web** | Web technologies, application logic, and common vulnerabilities |
+| 🧩 **Forensics** | File analysis, metadata, artifacts, and digital evidence |
 | 🔎 **OSINT** | Open-source information gathering and correlation |
 | 📱 **Mobile** | Mobile application behavior and security analysis |
-| ⚙️ **Miscellaneous** | Programming, logic, other technical topics |
+| ⚙️ **Miscellaneous** | Programming, logic, and other technical topics |
 
-**Workflow**
+**Typical workflow**
 
-```
-┌─────────────┐   ┌─────────┐   ┌─────────────┐
-│ 01          │──▶│ 02      │──▶│ 03          │
-│ UNDERSTAND  │   │ INSPECT │   │ HYPOTHESIZE │
-└─────────────┘   └─────────┘   └─────────────┘
-                                        │
-                                        ▼
-┌─────────────┐   ┌──────────┐   ┌────────┐
-│ 06          │◀──│ 05       │◀──│ 04     │
-│ WRITE UP    │   │ VALIDATE │   │ TEST   │
-└─────────────┘   └──────────┘   └────────┘
-```
+`READ THE PROBLEM` → `INSPECT` → `FORM A HYPOTHESIS` → `TEST` → `VALIDATE` → `WRITE UP`
 
-**[→ Browse Challenges](./Challenges/)**
+➡️ **[Browse Challenges](./Challenges/)**
 
 ---
 
-## 🛠️ Technology Stack
+## 🧰 Tools & Technologies
 
-```
-╔════════════════════════════════════════════════════════════════════╗
-║  OPERATING SYSTEMS    │  Kali Linux  ·  Linux  ·  Windows          ║
-║  SCRIPTING            │  Bash  ·  Python  ·  PowerShell            ║
-║  NETWORK SECURITY     │  Nmap  ·  Wireshark  ·  TShark  ·  tcpdump  ║
-║  WEB SECURITY         │  Burp Suite  ·  Dev Tools  ·  curl         ║
-║  EXPLOITATION         │  Metasploit  ·  Lab utilities              ║
-║  ACTIVE DIRECTORY     │  BloodHound  ·  Certipy  ·  Impacket       ║
-║                       │  NetExec                                   ║
-║  DIGITAL FORENSICS    │  Volatility  ·  EvtxECmd  ·  KAPE  ·  Autopsy║
-║  REVERSE ENGINEERING  │  Ghidra  ·  GDB  ·  objdump  ·  strings    ║
-║  DOCUMENTATION        │  Git  ·  GitHub  ·  Markdown               ║
-╚════════════════════════════════════════════════════════════════════╝
-```
+Tools are selected according to the requirements of each lab and investigation. The following list describes areas of practical use and study; it is not a claim that every tool is used in every write-up.
+
+| Area | Examples |
+|:--|:--|
+| Operating systems | Kali Linux, Linux, Windows |
+| Scripting | Bash, Python, PowerShell |
+| Network analysis | Nmap, Wireshark, tcpdump |
+| Web security | Burp Suite, browser developer tools |
+| Exploitation | Metasploit and lab-specific utilities |
+| Active Directory | BloodHound, Certipy, Impacket, NetExec |
+| Digital forensics | Volatility, EvtxECmd, KAPE, Autopsy |
+| Reverse engineering | Ghidra, GDB, objdump, strings |
+| Workflow & documentation | Git, GitHub, Markdown, terminal evidence |
 
 ---
 
-## 📋 Documentation Standard
+## 🧪 Documentation Standard
 
-```
-┌──────┬─────────────────────────────────────────────────────────┐
-│  01  │  Overview  — scenario, scope, objectives                │
-├──────┼─────────────────────────────────────────────────────────┤
-│  02  │  Environment  — target details and provided evidence    │
-├──────┼─────────────────────────────────────────────────────────┤
-│  03  │  Enumeration / Triage  — services, artifacts, files     │
-├──────┼─────────────────────────────────────────────────────────┤
-│  04  │  Technical Analysis  — validation, correlation          │
-├──────┼─────────────────────────────────────────────────────────┤
-│  05  │  Methodology  — commands, tools, reasoning              │
-├──────┼─────────────────────────────────────────────────────────┤
-│  06  │  Findings  — evidence, answers, indicators              │
-├──────┼─────────────────────────────────────────────────────────┤
-│  07  │  Lessons Learned  — concepts, mistakes, improvements    │
-└──────┴─────────────────────────────────────────────────────────┘
-```
+Write-ups aim to be consistent, technically clear, and reproducible. The exact structure may vary depending on the lab type.
 
-> [!CAUTION]
-> Sensitive values, access tokens, personal data, and unrelated secrets are **never** included in public write-ups.
+1. **Overview** — scenario, scope, and objectives.
+2. **Environment** — target details and evidence provided by the lab.
+3. **Enumeration / Triage** — services, artifacts, files, and relevant observations.
+4. **Technical Analysis** — vulnerability validation, forensic correlation, or program analysis.
+5. **Methodology** — commands, tools, reasoning, and investigative steps.
+6. **Findings** — proof, answers, indicators, and conclusions.
+7. **Lessons Learned** — important concepts, mistakes, and improvements.
+
+> Sensitive values, access tokens, personal data, and unrelated secrets should never be included in public write-ups.
 
 ---
 
 ## 🎯 Learning Objectives
 
-```
-▸  Build practical skills across offensive and defensive cybersecurity
-▸  Improve technical reasoning, troubleshooting, and analytical thinking
-▸  Understand Linux, Windows, networking, web technologies, and Active Directory
-▸  Practice evidence-based investigations and reproducible testing methods
-▸  Become more effective at selecting tools and interpreting their output
-▸  Maintain clear technical notes that can be reviewed and improved over time
-▸  Develop a balanced understanding of attack techniques and defensive investigation
-```
+- Build practical skills across offensive and defensive cybersecurity.
+- Improve technical reasoning, troubleshooting, and analytical thinking.
+- Understand Linux, Windows, networking, web technologies, and Active Directory.
+- Practice evidence-based investigations and reproducible testing methods.
+- Become more effective at selecting tools and interpreting their output.
+- Maintain clear technical notes that can be reviewed and improved over time.
 
 ---
 
-## ⚖️ Portfolio Principles
+## 🧩 Portfolio Principles
 
-```
-┏━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
-┃  PRINCIPLE                ┃  COMMITMENT                           ┃
-┡━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
-│  Practical First          │  Learn through authorized hands-on    │
-│                           │  environments                         │
-├───────────────────────────┼───────────────────────────────────────┤
-│  Evidence Matters         │  Support conclusions with output,     │
-│                           │  logs, artifacts, or reproducible     │
-│                           │  tests                                │
-├───────────────────────────┼───────────────────────────────────────┤
-│  Understand the Technique │  Explain the reasoning behind each    │
-│                           │  important step                       │
-├───────────────────────────┼───────────────────────────────────────┤
-│  Document Responsibly     │  Keep public write-ups free of        │
-│                           │  credentials, tokens, and sensitive   │
-│                           │  data                                 │
-├───────────────────────────┼───────────────────────────────────────┤
-│  Continuous Improvement   │  Revisit notes, correct mistakes,     │
-│                           │  refine methodology                   │
-└───────────────────────────┴───────────────────────────────────────┘
-```
+| Principle | Meaning |
+|:--|:--|
+| **Practical first** | Learn through authorized hands-on environments. |
+| **Evidence matters** | Support conclusions with command output, logs, artifacts, or reproducible tests. |
+| **Understand the technique** | Explain the reason behind each important step. |
+| **Document responsibly** | Keep public write-ups free of real credentials and sensitive information. |
+| **Continuous improvement** | Revisit notes, correct mistakes, and refine methodology. |
 
 ---
 
 ## ⚠️ Disclaimer
 
-```
-╭──────────────────────────────────────────────────────────────────╮
-│  ⚠  EDUCATIONAL & AUTHORIZED TRAINING ONLY                       │
-│  ─────────────────────────────────────────────────────────────   │
-│                                                                  │
-│  This repository is intended for educational purposes and        │
-│  authorized cybersecurity training only. Practical testing is    │
-│  performed in Hack The Box labs or other environments where      │
-│  explicit permission has been granted.                           │
-│                                                                  │
-│  Do not apply techniques documented here to systems without      │
-│  proper authorization.                                           │
-│                                                                  │
-╰──────────────────────────────────────────────────────────────────╯
-```
+This repository is intended for **educational purposes and authorized cybersecurity training only**. Practical testing is performed in Hack The Box labs or other environments where explicit permission has been granted. Do not apply techniques documented here to systems without proper authorization.
 
 ---
 
 <div align="center">
 
-```
-╔══════════════════════════════════════════════════════════════════╗
-║                                                                  ║
-║      L E A R N   ◆   A N A L Y Z E   ◆   I N V E S T I G A T E   ║
-║                          ◆   I M P R O V E                       ║
-║                                                                  ║
-║      Knowledge Through Practice · Security Through Understanding ║
-║                                                                  ║
-║      Continuous Learning · Practical Research · Cybersecurity    ║
-║                                                                  ║
-╚══════════════════════════════════════════════════════════════════╝
-```
+`[ LEARN ]`　◆　`[ ANALYZE ]`　◆　`[ INVESTIGATE ]`　◆　`[ IMPROVE ]`
+
+**Knowledge Through Practice · Security Through Understanding**
+
+<sub>Continuous Learning · Practical Research · Cybersecurity</sub>
 
 </div>
