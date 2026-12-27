@@ -1,16 +1,24 @@
 <div align="center">
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=46&pause=1200&color=9FEF00&center=true&vCenter=true&width=640&lines=HACK+THE+BOX;CYBERSECURITY+PORTFOLIO;OFFENSIVE+%E2%97%86+DEFENSIVE+%E2%97%86+RESEARCH;LEARN+%E2%86%92+ANALYZE+%E2%86%92+DOCUMENT" alt="HTB Typing Banner" />
+```
+╔══════════════════════════════════════════════════════════════════╗
+║                                                                  ║
+║        ██╗  ██╗████████╗██████╗                                  ║
+║        ██║  ██║╚══██╔══╝██╔══██╗                                 ║
+║        ███████║   ██║   ██████╔╝                                 ║
+║        ██╔══██║   ██║   ██╔══██╗                                 ║
+║        ██║  ██║   ██║   ██████╔╝                                 ║
+║        ╚═╝  ╚═╝   ╚═╝   ╚═════╝                                  ║
+║                                                                  ║
+║        H A C K   T H E   B O X                                   ║
+║        C Y B E R S E C U R I T Y   P O R T F O L I O             ║
+║                                                                  ║
+╚══════════════════════════════════════════════════════════════════╝
+```
 
-<br/><br/>
+**OFFENSIVE SECURITY　◆　DEFENSIVE INVESTIGATIONS　◆　TECHNICAL RESEARCH**
 
-<img src="https://img.shields.io/badge/-RECON-9FEF00?style=for-the-badge&logo=target&logoColor=111927" />
-<img src="https://img.shields.io/badge/-ANALYZE-9FEF00?style=for-the-badge&logo=search&logoColor=111927" />
-<img src="https://img.shields.io/badge/-EXPLOIT-9FEF00?style=for-the-badge&logo=skull&logoColor=111927" />
-<img src="https://img.shields.io/badge/-INVESTIGATE-9FEF00?style=for-the-badge&logo=shield&logoColor=111927" />
-<img src="https://img.shields.io/badge/-DOCUMENT-9FEF00?style=for-the-badge&logo=markdown&logoColor=111927" />
-
-<br/><br/>
+` RECON ` ━━━ ` ANALYZE ` ━━━ ` EXPLOIT ` ━━━ ` INVESTIGATE ` ━━━ ` DOCUMENT `
 
 **Knowledge Through Practice · Security Through Understanding**
 
@@ -20,24 +28,38 @@
 
 ## 🟢 About This Repository
 
-Welcome to my **Hack The Box Cybersecurity Portfolio** — a structured record of hands-on practice through **Machines**, **Sherlocks**, and **Challenges**, uniting offensive security, defensive investigations, and technical problem-solving.
-
-Each write-up preserves the full methodology — commands, tools, evidence, findings, and lessons learned. The focus is on understanding **why** each technique works.
+```
+┌─────────────────────────────────────────────────────────────────┐
+│                                                                 │
+│  Welcome to my Hack The Box Cybersecurity Portfolio — a          │
+│  structured record of hands-on practice through Machines,        │
+│  Sherlocks, and Challenges.                                      │
+│                                                                 │
+│  Each write-up preserves the full methodology — commands,        │
+│  tools, evidence, findings, and lessons learned.                 │
+│                                                                 │
+│  The focus is on understanding WHY each technique works.         │
+│                                                                 │
+└─────────────────────────────────────────────────────────────────┘
+```
 
 > [!IMPORTANT]
 > **Portfolio Approach** — Learn by doing · Verify every finding · Preserve evidence · Document clearly · Improve continuously.
+
+> [!TIP]
+> Every write-up answers three questions: **What** did I do? **Why** did it work? **How** did I verify it?
 
 ---
 
 ## 🗺️ Repository Architecture
 
-```text
+```
 HackTheBox-Writeups/
 │
-├── Machines/       ← Offensive security & penetration-testing write-ups
-├── Sherlocks/      ← Defensive investigations & digital forensics
-├── Challenges/     ← Technical challenges & research notes
-└── README.md       ← Portfolio overview and documentation
+├── ▓▓ Machines/       ← Offensive security & penetration-testing write-ups
+├── ▓▓ Sherlocks/      ← Defensive investigations & digital forensics
+├── ▓▓ Challenges/     ← Technical challenges & research notes
+└── ▓▓ README.md       ← Portfolio overview and documentation
 ```
 
 | Track | Focus | What You Will Find |
@@ -49,13 +71,16 @@ HackTheBox-Writeups/
 ---
 
 ## 🔴 01 · MACHINES
+### Penetration Testing & Red Team
 
-<div align="center">
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1500&color=FF3B30&width=500&lines=Penetration+Testing;Red+Team+Operations;Offensive+Security" alt="Machines Typing" />
-</div>
-
-> [!NOTE]
-> **Mission** — Assess intentionally vulnerable systems, identify weaknesses, validate attack paths, and understand their security impact.
+```
+╭──────────────────────────────────────────────────────────────────╮
+│  MISSION                                                          │
+│  ────────────────────────────────────────────────────────────    │
+│  Assess intentionally vulnerable systems, identify weaknesses,   │
+│  validate attack paths, and understand their security impact.    │
+╰──────────────────────────────────────────────────────────────────╯
+```
 
 **Core Areas**
 
@@ -74,20 +99,35 @@ HackTheBox-Writeups/
 
 **Workflow**
 
-`01 RECON` ━━▶ `02 ENUMERATION` ━━▶ `03 ANALYSIS` ━━▶ `04 EXPLOITATION` ━━▶ `05 PRIVESC` ━━▶ `06 DOCUMENTATION`
+```
+┌────────┐   ┌─────────────┐   ┌──────────┐   ┌───────────────┐
+│ 01     │──▶│ 02          │──▶│ 03       │──▶│ 04            │
+│ RECON  │   │ ENUMERATION │   │ ANALYSIS │   │ EXPLOITATION  │
+└────────┘   └─────────────┘   └──────────┘   └───────────────┘
+                                                     │
+                                                     ▼
+┌──────────────┐   ┌────────────────┐
+│ 06           │◀──│ 05             │
+│ DOCUMENTATION│   │ PRIVILEGE ESC. │
+└──────────────┘   └────────────────┘
+```
 
 **[→ Browse Machines](./Machines/)**
 
 ---
 
 ## 🔵 02 · SHERLOCKS
+### Digital Forensics & Blue Team
 
-<div align="center">
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1500&color=00D4FF&width=500&lines=Digital+Forensics;Blue+Team+Investigations;Incident+Response" alt="Sherlocks Typing" />
-</div>
-
-> [!NOTE]
-> **Mission** — Investigate simulated security incidents, examine digital artifacts, reconstruct attacker activity, and support evidence-based conclusions.
+```
+╭──────────────────────────────────────────────────────────────────╮
+│  MISSION                                                          │
+│  ────────────────────────────────────────────────────────────    │
+│  Investigate simulated security incidents, examine digital       │
+│  artifacts, reconstruct attacker activity, and support           │
+│  evidence-based conclusions.                                     │
+╰──────────────────────────────────────────────────────────────────╯
+```
 
 **Core Areas**
 
@@ -106,20 +146,35 @@ HackTheBox-Writeups/
 
 **Workflow**
 
-`01 SCENARIO` ━━▶ `02 EVIDENCE` ━━▶ `03 TRIAGE` ━━▶ `04 CORRELATION` ━━▶ `05 TIMELINE` ━━▶ `06 FINDINGS`
+```
+┌──────────┐   ┌──────────┐   ┌────────┐   ┌─────────────┐
+│ 01       │──▶│ 02       │──▶│ 03     │──▶│ 04          │
+│ SCENARIO │   │ EVIDENCE │   │ TRIAGE │   │ CORRELATION │
+└──────────┘   └──────────┘   └────────┘   └─────────────┘
+                                                   │
+                                                   ▼
+┌────────────┐   ┌──────────┐
+│ 06         │◀──│ 05       │
+│ FINDINGS   │   │ TIMELINE │
+└────────────┘   └──────────┘
+```
 
 **[→ Browse Sherlocks](./Sherlocks/)**
 
 ---
 
 ## 🟣 03 · CHALLENGES
+### Technical Security Research
 
-<div align="center">
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1500&color=A855F7&width=500&lines=Technical+Research;Problem+Solving;Security+Challenges" alt="Challenges Typing" />
-</div>
-
-> [!NOTE]
-> **Mission** — Strengthen analytical thinking and technical problem-solving by examining focused security problems and understanding their underlying mechanisms.
+```
+╭──────────────────────────────────────────────────────────────────╮
+│  MISSION                                                          │
+│  ────────────────────────────────────────────────────────────    │
+│  Strengthen analytical thinking and technical problem-solving    │
+│  by examining focused security problems and understanding        │
+│  their underlying mechanisms.                                    │
+╰──────────────────────────────────────────────────────────────────╯
+```
 
 **Challenge Categories**
 
@@ -136,7 +191,18 @@ HackTheBox-Writeups/
 
 **Workflow**
 
-`01 UNDERSTAND` ━━▶ `02 INSPECT` ━━▶ `03 HYPOTHESIZE` ━━▶ `04 TEST` ━━▶ `05 VALIDATE` ━━▶ `06 WRITE UP`
+```
+┌─────────────┐   ┌─────────┐   ┌─────────────┐
+│ 01          │──▶│ 02      │──▶│ 03          │
+│ UNDERSTAND  │   │ INSPECT │   │ HYPOTHESIZE │
+└─────────────┘   └─────────┘   └─────────────┘
+                                        │
+                                        ▼
+┌─────────────┐   ┌──────────┐   ┌────────┐
+│ 06          │◀──│ 05       │◀──│ 04     │
+│ WRITE UP    │   │ VALIDATE │   │ TEST   │
+└─────────────┘   └──────────┘   └────────┘
+```
 
 **[→ Browse Challenges](./Challenges/)**
 
@@ -144,46 +210,42 @@ HackTheBox-Writeups/
 
 ## 🛠️ Technology Stack
 
-<div align="center">
-
-<img src="https://img.shields.io/badge/Kali-557C94?style=for-the-badge&logo=kalilinux&logoColor=white" />
-<img src="https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black" />
-<img src="https://img.shields.io/badge/Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white" />
-<img src="https://img.shields.io/badge/Bash-4EAA25?style=for-the-badge&logo=gnubash&logoColor=white" />
-<img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" />
-<img src="https://img.shields.io/badge/PowerShell-5391FE?style=for-the-badge&logo=powershell&logoColor=white" />
-<br/>
-<img src="https://img.shields.io/badge/Nmap-0E83CD?style=for-the-badge&logo=nmap&logoColor=white" />
-<img src="https://img.shields.io/badge/Wireshark-1679A7?style=for-the-badge&logo=wireshark&logoColor=white" />
-<img src="https://img.shields.io/badge/Burp_Suite-FF6633?style=for-the-badge&logo=burpsuite&logoColor=white" />
-<img src="https://img.shields.io/badge/Metasploit-2596CD?style=for-the-badge&logo=metasploit&logoColor=white" />
-<br/>
-<img src="https://img.shields.io/badge/BloodHound-9FEF00?style=for-the-badge" />
-<img src="https://img.shields.io/badge/Impacket-8B5CF6?style=for-the-badge&logo=python&logoColor=white" />
-<img src="https://img.shields.io/badge/Volatility-00AA88?style=for-the-badge&logo=linux&logoColor=white" />
-<img src="https://img.shields.io/badge/Ghidra-FF5500?style=for-the-badge&logo=ghidra&logoColor=white" />
-<br/>
-<img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white" />
-<img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" />
-<img src="https://img.shields.io/badge/Markdown-000000?style=for-the-badge&logo=markdown&logoColor=white" />
-
-</div>
+```
+╔════════════════════════════════════════════════════════════════════╗
+║  OPERATING SYSTEMS    │  Kali Linux  ·  Linux  ·  Windows          ║
+║  SCRIPTING            │  Bash  ·  Python  ·  PowerShell            ║
+║  NETWORK SECURITY     │  Nmap  ·  Wireshark  ·  TShark  ·  tcpdump  ║
+║  WEB SECURITY         │  Burp Suite  ·  Dev Tools  ·  curl         ║
+║  EXPLOITATION         │  Metasploit  ·  Lab utilities              ║
+║  ACTIVE DIRECTORY     │  BloodHound  ·  Certipy  ·  Impacket       ║
+║                       │  NetExec                                   ║
+║  DIGITAL FORENSICS    │  Volatility  ·  EvtxECmd  ·  KAPE  ·  Autopsy║
+║  REVERSE ENGINEERING  │  Ghidra  ·  GDB  ·  objdump  ·  strings    ║
+║  DOCUMENTATION        │  Git  ·  GitHub  ·  Markdown               ║
+╚════════════════════════════════════════════════════════════════════╝
+```
 
 ---
 
 ## 📋 Documentation Standard
 
-Write-ups are consistent, technically clear, and reproducible.
-
-| Stage | Documentation Focus |
-|:--|:--|
-| **01 · Overview** | Scenario, scope, objectives |
-| **02 · Environment** | Target details and evidence provided by the lab |
-| **03 · Enumeration / Triage** | Services, artifacts, files, observations |
-| **04 · Technical Analysis** | Vulnerability validation, forensic correlation, program analysis |
-| **05 · Methodology** | Commands, tools, reasoning, investigative steps |
-| **06 · Findings** | Evidence, answers, indicators, conclusions |
-| **07 · Lessons Learned** | Concepts, mistakes, improvements |
+```
+┌──────┬─────────────────────────────────────────────────────────┐
+│  01  │  Overview  — scenario, scope, objectives                │
+├──────┼─────────────────────────────────────────────────────────┤
+│  02  │  Environment  — target details and provided evidence    │
+├──────┼─────────────────────────────────────────────────────────┤
+│  03  │  Enumeration / Triage  — services, artifacts, files     │
+├──────┼─────────────────────────────────────────────────────────┤
+│  04  │  Technical Analysis  — validation, correlation          │
+├──────┼─────────────────────────────────────────────────────────┤
+│  05  │  Methodology  — commands, tools, reasoning              │
+├──────┼─────────────────────────────────────────────────────────┤
+│  06  │  Findings  — evidence, answers, indicators              │
+├──────┼─────────────────────────────────────────────────────────┤
+│  07  │  Lessons Learned  — concepts, mistakes, improvements    │
+└──────┴─────────────────────────────────────────────────────────┘
+```
 
 > [!CAUTION]
 > Sensitive values, access tokens, personal data, and unrelated secrets are **never** included in public write-ups.
@@ -192,60 +254,78 @@ Write-ups are consistent, technically clear, and reproducible.
 
 ## 🎯 Learning Objectives
 
-- Build practical skills across offensive and defensive cybersecurity
-- Improve technical reasoning, troubleshooting, and analytical thinking
-- Understand Linux, Windows, networking, web technologies, and Active Directory
-- Practice evidence-based investigations and reproducible testing methods
-- Become more effective at selecting tools and interpreting their output
-- Maintain clear technical notes that can be reviewed and improved over time
-- Develop a balanced understanding of attack techniques and defensive investigation
+```
+▸  Build practical skills across offensive and defensive cybersecurity
+▸  Improve technical reasoning, troubleshooting, and analytical thinking
+▸  Understand Linux, Windows, networking, web technologies, and Active Directory
+▸  Practice evidence-based investigations and reproducible testing methods
+▸  Become more effective at selecting tools and interpreting their output
+▸  Maintain clear technical notes that can be reviewed and improved over time
+▸  Develop a balanced understanding of attack techniques and defensive investigation
+```
 
 ---
 
 ## ⚖️ Portfolio Principles
 
-| Principle | Commitment |
-|:--|:--|
-| **Practical First** | Learn through authorized hands-on environments |
-| **Evidence Matters** | Support conclusions with output, logs, artifacts, or reproducible tests |
-| **Understand the Technique** | Explain the reasoning behind each important step |
-| **Document Responsibly** | Keep public write-ups free of credentials, tokens, and sensitive data |
-| **Continuous Improvement** | Revisit notes, correct mistakes, and refine methodology |
-
----
-
-## 📊 GitHub Activity
-
-<div align="center">
-
-<img src="https://github-readme-stats.vercel.app/api?username=mohamedbakria7-svg&show_icons=true&hide_border=true&bg_color=111927&title_color=9FEF00&icon_color=9FEF00&text_color=c9d1d9&border_color=9FEF00" alt="GitHub Stats" />
-
-<br/>
-
-<img src="https://github-readme-streak-stats.herokuapp.com/?user=mohamedbakria7-svg&hide_border=true&background=111927&stroke=9FEF00&ring=9FEF00&fire=FF3B30&currStreakLabel=9FEF00&sideLabels=9FEF00&currStreakNum=c9d1d9&sideNums=c9d1d9&dates=8b949e" alt="GitHub Streak" />
-
-<br/>
-
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=mohamedbakria7-svg&layout=compact&hide_border=true&bg_color=111927&title_color=9FEF00&text_color=c9d1d9&border_color=9FEF00" alt="Top Languages" />
-
-</div>
+```
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃  PRINCIPLE                ┃  COMMITMENT                           ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│  Practical First          │  Learn through authorized hands-on    │
+│                           │  environments                         │
+├───────────────────────────┼───────────────────────────────────────┤
+│  Evidence Matters         │  Support conclusions with output,     │
+│                           │  logs, artifacts, or reproducible     │
+│                           │  tests                                │
+├───────────────────────────┼───────────────────────────────────────┤
+│  Understand the Technique │  Explain the reasoning behind each    │
+│                           │  important step                       │
+├───────────────────────────┼───────────────────────────────────────┤
+│  Document Responsibly     │  Keep public write-ups free of        │
+│                           │  credentials, tokens, and sensitive   │
+│                           │  data                                 │
+├───────────────────────────┼───────────────────────────────────────┤
+│  Continuous Improvement   │  Revisit notes, correct mistakes,     │
+│                           │  refine methodology                   │
+└───────────────────────────┴───────────────────────────────────────┘
+```
 
 ---
 
 ## ⚠️ Disclaimer
 
-This repository is intended for **educational purposes and authorized cybersecurity training only**. Practical testing is performed in Hack The Box labs or other environments where explicit permission has been granted. Do not apply techniques documented here to systems without proper authorization.
+```
+╭──────────────────────────────────────────────────────────────────╮
+│  ⚠  EDUCATIONAL & AUTHORIZED TRAINING ONLY                       │
+│  ─────────────────────────────────────────────────────────────   │
+│                                                                  │
+│  This repository is intended for educational purposes and        │
+│  authorized cybersecurity training only. Practical testing is    │
+│  performed in Hack The Box labs or other environments where      │
+│  explicit permission has been granted.                           │
+│                                                                  │
+│  Do not apply techniques documented here to systems without      │
+│  proper authorization.                                           │
+│                                                                  │
+╰──────────────────────────────────────────────────────────────────╯
+```
 
 ---
 
 <div align="center">
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&pause=1500&color=9FEF00&center=true&vCenter=true&width=600&lines=LEARN+%E2%97%86+ANALYZE+%E2%97%86+INVESTIGATE+%E2%97%86+IMPROVE;Knowledge+Through+Practice;Security+Through+Understanding" alt="Footer Typing" />
-
-<br/><br/>
-
-<img src="https://img.shields.io/badge/-Continuous_Learning-9FEF00?style=flat-square&logo=book&logoColor=111927" />
-<img src="https://img.shields.io/badge/-Practical_Research-9FEF00?style=flat-square&logo=flask&logoColor=111927" />
-<img src="https://img.shields.io/badge/-Cybersecurity-9FEF00?style=flat-square&logo=shield&logoColor=111927" />
+```
+╔══════════════════════════════════════════════════════════════════╗
+║                                                                  ║
+║      L E A R N   ◆   A N A L Y Z E   ◆   I N V E S T I G A T E   ║
+║                          ◆   I M P R O V E                       ║
+║                                                                  ║
+║      Knowledge Through Practice · Security Through Understanding ║
+║                                                                  ║
+║      Continuous Learning · Practical Research · Cybersecurity    ║
+║                                                                  ║
+╚══════════════════════════════════════════════════════════════════╝
+```
 
 </div>
